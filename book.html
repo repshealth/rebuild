@@ -25,7 +25,7 @@
      instead of a broken embed, so it is safe to ship before the link
      exists.
      =================================================================== -->
-<script>window.REBUILD_CALENDAR_URL = "";</script>
+<script>window.REBUILD_CALENDAR_URL = "https://calendly.com/james-rebuildbyhaskell/30min";</script>
 </head>
 <body id="top" class="book-page">
 
@@ -44,10 +44,24 @@
 <section class="bk-wrap">
   <div class="wrap">
 
+    <ol class="bk-steps">
+      <li class="is-done">
+        <span class="bk-step-mark"><svg width="13" height="13" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <b>Step 1</b>
+        <span class="bk-step-label">Your answers</span>
+        <span class="bk-step-state">Done</span>
+      </li>
+      <li class="is-now">
+        <span class="bk-step-mark">2</span>
+        <b>Step 2</b>
+        <span class="bk-step-label">Book your call</span>
+        <span class="bk-step-state">You are here</span>
+      </li>
+    </ol>
+
     <div class="bk-head">
-      <div class="quiz-done-icon"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1 id="bk-greeting">Got it. One last thing.</h1>
-      <p class="lede" id="bk-lede">Pick a time below and we will have a quick call. Fifteen minutes, no pressure, and you will come off it knowing whether the twelve weeks is right for you or whether you are better off on the app.</p>
+      <h1 id="bk-greeting">Step one done. Now book your call.</h1>
+      <p class="lede" id="bk-lede">Pick a time below. Thirty minutes to talk through your goals, walk you through exactly how the twelve weeks runs, and make sure this is something you genuinely want to commit to before you part with anything.</p>
     </div>
 
     <div class="bk-grid">
@@ -62,19 +76,19 @@
       </div>
 
       <aside class="bk-side">
-        <h2>What we will cover</h2>
+        <h2>What we will talk about</h2>
         <ul class="ch-list">
-          <li>Where you are starting from and what is realistic in twelve weeks</li>
-          <li>The dates of the two in-person days and whether you can make them</li>
-          <li>How the weekly check-ins and fortnightly calls actually run</li>
-          <li>Whether the challenge or the app is the better fit for you</li>
+          <li><b>Your goals.</b> Where you are starting from, what you actually want out of the twelve weeks, and what is realistic in that time</li>
+          <li><b>The challenge itself.</b> How the training, the check-ins and the fortnightly calls run week to week</li>
+          <li><b>The two in-person days.</b> The dates, what they involve, and whether you can get to them</li>
+          <li><b>Whether you want in.</b> Honestly. If the app is the better fit for where you are, we will tell you that instead</li>
         </ul>
         <div class="bk-facts">
-          <div><b>15 mins</b><span>That is all it takes</span></div>
+          <div><b>30 mins</b><span>On a call with the team</span></div>
           <div><b>&pound;499</b><span>For the twelve weeks</span></div>
           <div><b>10 Jan</b><span>Start date</span></div>
         </div>
-        <p class="small-note">Cannot find a time that works? Reply to the confirmation email and we will sort something out.</p>
+        <p class="small-note">No hard sell on the call. It is as much about us working out whether you are right for the group as it is about you deciding whether the group is right for you.</p>
       </aside>
 
     </div>
@@ -99,15 +113,16 @@
   if (lead.name) {
     var first = String(lead.name).trim().split(/\s+/)[0];
     if (first) {
-      document.getElementById('bk-greeting').textContent = 'Got it, ' + first + '. One last thing.';
+      document.getElementById('bk-greeting').textContent =
+        'Step one done, ' + first + '. Now book your call.';
     }
   }
 
   // With no calendar link the page is an email confirmation, so the
   // copy has to stop promising a time picker that is not there.
-  var LEDE_NO_CAL = 'We have got your answers. The next step is a quick ' +
-    'fifteen minute call to work out whether the twelve weeks is right for ' +
-    'you, or whether you are better off on the app.';
+  var LEDE_NO_CAL = 'Step two is a thirty minute call to talk through your ' +
+    'goals and how the twelve weeks runs, so you can decide whether it is ' +
+    'something you want to commit to. We will email you to arrange it.';
 
   var url = (window.REBUILD_CALENDAR_URL || '').trim();
   if (!url) {
