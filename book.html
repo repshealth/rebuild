@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebuild | Book your call</title>
+<meta name="description" content="Pick a time to speak to the Rebuild team about the 12 Week January Transformation.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<meta name="theme-color" content="#0D0E0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/challenge.css">
+<script>/* REPS site tracking */(function(){try{var k="reps_v",v;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}}catch(e){v=Math.random().toString(36).slice(2)}var q=new URLSearchParams(location.search),b=JSON.stringify({c:"rebuild",v:v,u:location.href,t:document.title.slice(0,120),r:document.referrer,s:q.get("utm_source")||"",w:innerWidth});navigator.sendBeacon?navigator.sendBeacon("https://repshealthgrowth.com/api/fv",b):fetch("https://repshealthgrowth.com/api/fv",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+
+<!-- ===================================================================
+     THE CALENDAR LINK GOES HERE. Paste the booking URL between the
+     quotes and nothing else on this page needs touching.
+
+     Works with GoHighLevel, Calendly, Cal.com and TidyCal links.
+     Leave it empty and the page shows a "we will email you" fallback
+     instead of a broken embed, so it is safe to ship before the link
+     exists.
+     =================================================================== -->
+<script>window.REBUILD_CALENDAR_URL = "";</script>
+</head>
+<body id="top" class="book-page">
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Rebuild, home">
+      <img src="assets/img/logo-lockup.png" alt="Rebuild" width="922" height="160">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="challenge.html">The challenge</a>
+      <a href="index.html">The app</a>
+    </nav>
+  </div>
+</header>
+
+<section class="bk-wrap">
+  <div class="wrap">
+
+    <div class="bk-head">
+      <div class="quiz-done-icon"><svg width="20" height="20" viewBox="0 0 18 18" fill="none"><path d="M3 9.5L7 13.5L15 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1 id="bk-greeting">Got it. One last thing.</h1>
+      <p class="lede" id="bk-lede">Pick a time below and we will have a quick call. Fifteen minutes, no pressure, and you will come off it knowing whether the twelve weeks is right for you or whether you are better off on the app.</p>
+    </div>
+
+    <div class="bk-grid">
+
+      <div class="bk-cal" id="bk-cal">
+        <!-- The calendar embed is injected here. -->
+        <div class="bk-cal-fallback" id="bk-fallback">
+          <b>Your place is held.</b>
+          <p>We will email you within the next working day with a time to speak, along with the dates of the two in-person days.</p>
+          <p class="small-note">Nothing else to do for now. Keep an eye on your inbox, and check your spam folder just in case.</p>
+        </div>
+      </div>
+
+      <aside class="bk-side">
+        <h2>What we will cover</h2>
+        <ul class="ch-list">
+          <li>Where you are starting from and what is realistic in twelve weeks</li>
+          <li>The dates of the two in-person days and whether you can make them</li>
+          <li>How the weekly check-ins and fortnightly calls actually run</li>
+          <li>Whether the challenge or the app is the better fit for you</li>
+        </ul>
+        <div class="bk-facts">
+          <div><b>15 mins</b><span>That is all it takes</span></div>
+          <div><b>&pound;499</b><span>For the twelve weeks</span></div>
+          <div><b>10 Jan</b><span>Start date</span></div>
+        </div>
+        <p class="small-note">Cannot find a time that works? Reply to the confirmation email and we will sort something out.</p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-base">
+      <span>Copyright 2026 Rebuild</span>
+      <span><a href="/terms">Terms</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('rebuild_lead') || '{}') || {}; } catch (e) {}
+
+  // Greet them by name when we have one.
+  if (lead.name) {
+    var first = String(lead.name).trim().split(/\s+/)[0];
+    if (first) {
+      document.getElementById('bk-greeting').textContent = 'Got it, ' + first + '. One last thing.';
+    }
+  }
+
+  // With no calendar link the page is an email confirmation, so the
+  // copy has to stop promising a time picker that is not there.
+  var LEDE_NO_CAL = 'We have got your answers. The next step is a quick ' +
+    'fifteen minute call to work out whether the twelve weeks is right for ' +
+    'you, or whether you are better off on the app.';
+
+  var url = (window.REBUILD_CALENDAR_URL || '').trim();
+  if (!url) {
+    document.getElementById('bk-lede').textContent = LEDE_NO_CAL;
+    return;
+  }
+
+  // Prefill. The providers we might use read different parameter names,
+  // so send all of them; each ignores the ones it does not know.
+  var u;
+  try { u = new URL(url); } catch (e) { return; }
+  if (lead.name) {
+    var parts = String(lead.name).trim().split(/\s+/);
+    u.searchParams.set('name', lead.name);
+    u.searchParams.set('first_name', parts[0]);
+    if (parts.length > 1) { u.searchParams.set('last_name', parts.slice(1).join(' ')); }
+  }
+  if (lead.email) { u.searchParams.set('email', lead.email); }
+  if (lead.phone) { u.searchParams.set('phone', lead.phone); }
+
+  var frame = document.createElement('iframe');
+  frame.src = u.toString();
+  frame.title = 'Book a call with the Rebuild team';
+  frame.setAttribute('scrolling', 'no');
+  frame.loading = 'eager';
+
+  var box = document.getElementById('bk-cal');
+  var fallback = document.getElementById('bk-fallback');
+  box.insertBefore(frame, fallback);
+  box.classList.add('is-live');
+
+  // A framed calendar can fail in ways the page cannot detect: the
+  // provider refusing to be embedded, an ad blocker, or an iOS quirk.
+  // A blocked frame still fires its load event, so there is nothing
+  // reliable to listen for. Always offer a way out to the real booking
+  // page rather than trying to guess whether the embed worked.
+  var esc = document.createElement('p');
+  esc.className = 'bk-cal-esc';
+  esc.innerHTML = 'Calendar not loading? <a target="_blank" rel="noopener">Open it in a new tab.</a>';
+  esc.querySelector('a').href = u.toString();
+  box.appendChild(esc);
+
+  // GoHighLevel calendars need their embed script to size the iframe.
+  if (/leadconnectorhq\.com|msgsndr\.com/.test(u.hostname)) {
+    frame.id = 'ghl-booking';
+    var s = document.createElement('script');
+    s.src = 'https://link.msgsndr.com/js/form_embed.js';
+    document.body.appendChild(s);
+  }
+})();
+</script>
+
+</body>
+</html>

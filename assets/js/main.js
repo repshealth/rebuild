@@ -186,8 +186,23 @@
     // Leads land in the REPS dashboard under the Rebuild client.
     var LEADS_ENDPOINT = 'https://repshealthgrowth.com/api/forms';
 
+    // Forms carrying data-done-url send the person on to a booking page
+    // instead of showing the inline thank you. Their details ride along in
+    // sessionStorage so the calendar can prefill them, rather than in the
+    // URL where they would leak to the calendar provider as a referrer.
+    var doneUrl = quiz.getAttribute('data-done-url');
+
     function done() {
       quiz.classList.remove('is-sending');
+      if (doneUrl) {
+        try {
+          sessionStorage.setItem('rebuild_lead', JSON.stringify({
+            name: name, email: email, phone: phone
+          }));
+        } catch (e) { /* private mode, prefill is a nicety */ }
+        location.href = doneUrl;
+        return;
+      }
       goTo(DONE_STEP);
     }
 

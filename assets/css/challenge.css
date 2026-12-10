@@ -136,3 +136,76 @@
   .ch-slots{grid-template-columns:1fr;gap:14px;}
   .ch-timeline{margin-top:40px;}
 }
+
+/* ============================================================
+   Booking page (book.html)
+   ============================================================ */
+.book-page{background:var(--black);}
+.bk-wrap{padding:72px 0 96px;}
+
+.bk-head{max-width:720px;margin-bottom:46px;}
+.bk-head .quiz-done-icon{margin-bottom:22px;}
+.bk-head h1{font-size:clamp(30px,4vw,48px);margin-bottom:20px;}
+
+.bk-grid{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:40px;align-items:start;
+}
+
+/* calendar column */
+.bk-cal{
+  background:var(--panel);border:1px solid var(--panel-line);
+  border-radius:var(--radius);min-height:260px;
+  display:flex;flex-direction:column;
+}
+.bk-cal.is-live{background:var(--off-white);padding:0;overflow:hidden;}
+.bk-cal.is-live .bk-cal-fallback{display:none;}
+.bk-cal iframe{
+  display:block;width:100%;min-height:760px;border:0;
+  background:var(--off-white);
+}
+.bk-cal-fallback{padding:38px 34px;}
+.bk-cal-fallback b{
+  display:block;margin-bottom:14px;
+  font-size:18px;font-weight:700;color:var(--bone);
+}
+.bk-cal-fallback p{
+  color:var(--stone);font-size:15px;line-height:1.72;margin-bottom:14px;
+}
+.bk-cal-fallback p:last-child{margin-bottom:0;}
+
+/* side column */
+.bk-side h2{font-size:clamp(20px,2.2vw,26px);margin-bottom:20px;}
+.bk-side .ch-list{margin-bottom:30px;}
+.bk-facts{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  padding:22px 0;margin-bottom:22px;
+  border-top:1px solid var(--panel-line);
+  border-bottom:1px solid var(--panel-line);
+}
+.bk-facts b{
+  display:block;font-size:21px;font-weight:800;
+  color:var(--bone);margin-bottom:5px;letter-spacing:-.01em;
+}
+.bk-facts span{
+  display:block;font-size:11px;line-height:1.5;
+  color:var(--stone-dim);
+}
+
+@media (max-width:1000px){
+  .bk-grid{grid-template-columns:1fr;gap:34px;}
+  .bk-cal iframe{min-height:700px;}
+}
+@media (max-width:760px){
+  .bk-wrap{padding:52px 0 72px;}
+  .bk-head{margin-bottom:34px;}
+  .bk-cal-fallback{padding:30px 24px;}
+  .bk-facts{grid-template-columns:1fr;gap:18px;text-align:left;}
+}
+
+.bk-cal-esc{
+  padding:14px 18px;margin:0;
+  background:var(--black-soft);border-top:1px solid var(--panel-line);
+  font-size:12.5px;color:var(--stone-dim);text-align:center;
+}
+.bk-cal-esc a{color:var(--sand);text-decoration:underline;text-underline-offset:3px;}
