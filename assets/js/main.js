@@ -122,7 +122,9 @@
   var quiz = document.getElementById('rebuild-quiz');
   if (!quiz) { return; }
   var answers = {};
-  var LAST_Q = 4;
+  // Steps run: one per question, then the contact details, then the thank you.
+  var stepCount = quiz.querySelectorAll('.quiz-step').length;
+  var DONE_STEP = stepCount;
 
   function goTo(n) {
     [].forEach.call(quiz.querySelectorAll('.quiz-step'), function (s) {
@@ -162,20 +164,23 @@
     err.classList.toggle('is-on', !ok);
     if (!ok) { return; }
 
+    // Each question group carries its own dashboard label.
+    var labelled = {};
+    [].forEach.call(quiz.querySelectorAll('.quiz-opts'), function (g) {
+      var key = g.getAttribute('data-q');
+      labelled[g.getAttribute('data-label') || key] = answers[key] || '';
+    });
+
     var payload = {
       client: 'rebuild',
       source: 'quiz',
-      form: 'Website check',
+      form: quiz.getAttribute('data-form') || 'Website check',
       page: location.pathname,
       utm_campaign: new URLSearchParams(location.search).get('utm_campaign') || '',
       name: name,
       email: email,
       phone: phone,
-      answers: {
-        'Main goal': answers.goal || '',
-        'Biggest struggle': answers.struggle || '',
-        'Support wanted': answers.support || ''
-      }
+      answers: labelled
     };
 
     // Leads land in the REPS dashboard under the Rebuild client.
@@ -183,7 +188,7 @@
 
     function done() {
       quiz.classList.remove('is-sending');
-      goTo(5);
+      goTo(DONE_STEP);
     }
 
     quiz.classList.add('is-sending');
