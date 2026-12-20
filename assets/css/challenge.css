@@ -298,3 +298,26 @@
   .bk-step-label{font-size:13.5px;}
   .bk-step-state{margin-left:auto;white-space:nowrap;font-size:9px;padding:4px 8px;}
 }
+
+/* book.html runs in two modes: a plain thank you, or step two of a
+   booking once a calendar URL is set in the head. The mode is flagged
+   on <html> before paint so neither version flashes. */
+[data-when="cal"]{display:none;}
+.has-cal [data-when="cal"]{display:block;}
+.has-cal [data-when="nocal"]{display:none;}
+.bk-steps [data-when]{display:none;}
+.bk-steps [data-when="nocal"]{display:inline-block;}
+.has-cal .bk-steps [data-when="cal"]{display:inline-block;}
+.has-cal .bk-steps [data-when="nocal"]{display:none;}
+/* the 30 min stat only exists in booking mode, so the row re-columns */
+.bk-facts{grid-template-columns:repeat(2,1fr);}
+.has-cal .bk-facts{grid-template-columns:repeat(3,1fr);}
+@media (max-width:760px){
+  .bk-facts,.has-cal .bk-facts{grid-template-columns:1fr;}
+}
+/* without an embed the left panel has far less in it, so even the columns */
+.bk-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.has-cal .bk-grid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+@media (max-width:1000px){
+  .bk-grid,.has-cal .bk-grid{grid-template-columns:1fr;}
+}

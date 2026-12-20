@@ -25,7 +25,15 @@
      instead of a broken embed, so it is safe to ship before the link
      exists.
      =================================================================== -->
-<script>window.REBUILD_CALENDAR_URL = "https://calendly.com/james-rebuildbyhaskell/30min";</script>
+<!-- Calendar is OFF. Paste the booking URL between the quotes to turn it
+     back on; the page swaps to the booking copy on its own.
+     James's Calendly: https://calendly.com/james-rebuildbyhaskell/30min -->
+<script>
+window.REBUILD_CALENDAR_URL = "";
+if ((window.REBUILD_CALENDAR_URL || "").trim()) {
+  document.documentElement.className += " has-cal";
+}
+</script>
 </head>
 <body id="top" class="book-page">
 
@@ -54,14 +62,16 @@
       <li class="is-now">
         <span class="bk-step-mark">2</span>
         <b>Step 2</b>
-        <span class="bk-step-label">Book your call</span>
-        <span class="bk-step-state">You are here</span>
+        <span class="bk-step-label" data-when="nocal">We get in touch</span>
+        <span class="bk-step-label" data-when="cal">Book your call</span>
+        <span class="bk-step-state" data-when="nocal">Next</span>
+        <span class="bk-step-state" data-when="cal">You are here</span>
       </li>
     </ol>
 
     <div class="bk-head">
-      <h1 id="bk-greeting">Step one done. Now book your call.</h1>
-      <p class="lede" id="bk-lede">Pick a time below. Thirty minutes to talk through your goals, walk you through exactly how the twelve weeks runs, and make sure this is something you genuinely want to commit to before you part with anything.</p>
+      <h1 id="bk-greeting">Thanks. You are registered.</h1>
+      <p class="lede" id="bk-lede">We have got your details and we will be in touch shortly with everything you need to know about the 12 Week January Transformation Programme.</p>
     </div>
 
     <div class="bk-grid">
@@ -69,26 +79,37 @@
       <div class="bk-cal" id="bk-cal">
         <!-- The calendar embed is injected here. -->
         <div class="bk-cal-fallback" id="bk-fallback">
-          <b>Your place is held.</b>
-          <p>We will email you within the next working day with a time to speak, along with the dates of the two in-person days.</p>
-          <p class="small-note">Nothing else to do for now. Keep an eye on your inbox, and check your spam folder just in case.</p>
+          <b>Nothing else to do for now.</b>
+          <p>Your interest is registered. We will be in touch shortly with the dates, what the two in-person days involve, and how to take your place.</p>
+          <p class="small-note">Keep an eye on your inbox, and check your spam folder just in case.</p>
         </div>
       </div>
 
       <aside class="bk-side">
-        <h2>What we will talk about</h2>
-        <ul class="ch-list">
-          <li><b>Your goals.</b> Where you are starting from, what you actually want out of the twelve weeks, and what is realistic in that time</li>
-          <li><b>The challenge itself.</b> How the training, the check-ins and the fortnightly calls run week to week</li>
-          <li><b>The two in-person days.</b> The dates, what they involve, and whether you can get to them</li>
-          <li><b>Whether you want in.</b> Honestly. If the app is the better fit for where you are, we will tell you that instead</li>
-        </ul>
+        <div data-when="nocal">
+          <h2>What you have registered for</h2>
+          <ul class="ch-list">
+            <li><b>2 in-person group training and education days.</b> Full days with the group and with James</li>
+            <li><b>A check-in every week.</b> All twelve weeks</li>
+            <li><b>A live call with James every fortnight.</b> Six across the programme</li>
+          </ul>
+        </div>
+        <div data-when="cal">
+          <h2>What we will talk about</h2>
+          <ul class="ch-list">
+            <li><b>Your goals.</b> Where you are starting from, what you actually want out of the twelve weeks, and what is realistic in that time</li>
+            <li><b>The challenge itself.</b> How the training, the check-ins and the fortnightly calls run week to week</li>
+            <li><b>The two in-person days.</b> The dates, what they involve, and whether you can get to them</li>
+            <li><b>Whether you want in.</b> Honestly. If the app is the better fit for where you are, we will tell you that instead</li>
+          </ul>
+        </div>
         <div class="bk-facts">
-          <div><b>30 mins</b><span>On a call with James</span></div>
-          <div><b>12 weeks</b><span>From 10 January</span></div>
+          <div data-when="cal"><b>30 mins</b><span>On a call with James</span></div>
+          <div><b>12 weeks</b><span>Running to early April</span></div>
           <div><b>10 Jan</b><span>Start date</span></div>
         </div>
-        <p class="small-note">No hard sell on the call. It is as much about us working out whether you are right for the group as it is about you deciding whether the group is right for you.</p>
+        <p class="small-note" data-when="nocal">In the meantime, the app is there if you want to make a start before January.</p>
+        <p class="small-note" data-when="cal">No hard sell on the call. It is as much about us working out whether you are right for the group as it is about you deciding whether the group is right for you.</p>
       </aside>
 
     </div>
@@ -109,24 +130,24 @@
   var lead = {};
   try { lead = JSON.parse(sessionStorage.getItem('rebuild_lead') || '{}') || {}; } catch (e) {}
 
-  // Greet them by name when we have one.
-  if (lead.name) {
-    var first = String(lead.name).trim().split(/\s+/)[0];
+  var url = (window.REBUILD_CALENDAR_URL || '').trim();
+  var first = lead.name ? String(lead.name).trim().split(/\s+/)[0] : '';
+
+  // The markup holds the generic thank you, which is what shows with no
+  // calendar. With one, the page becomes step two of a booking instead.
+  if (url) {
+    document.getElementById('bk-greeting').textContent =
+      first ? 'Step one done, ' + first + '. Now book your call.'
+            : 'Step one done. Now book your call.';
+    document.getElementById('bk-lede').textContent =
+      'Pick a time below. Thirty minutes to talk through your goals, walk ' +
+      'you through exactly how the twelve weeks runs, and make sure this is ' +
+      'something you genuinely want to commit to.';
+  } else {
     if (first) {
       document.getElementById('bk-greeting').textContent =
-        'Step one done, ' + first + '. Now book your call.';
+        'Thanks, ' + first + '. You are registered.';
     }
-  }
-
-  // With no calendar link the page is an email confirmation, so the
-  // copy has to stop promising a time picker that is not there.
-  var LEDE_NO_CAL = 'Step two is a thirty minute call to talk through your ' +
-    'goals and how the twelve weeks runs, so you can decide whether it is ' +
-    'something you want to commit to. We will email you to arrange it.';
-
-  var url = (window.REBUILD_CALENDAR_URL || '').trim();
-  if (!url) {
-    document.getElementById('bk-lede').textContent = LEDE_NO_CAL;
     return;
   }
 
