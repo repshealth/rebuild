@@ -25,11 +25,10 @@
      instead of a broken embed, so it is safe to ship before the link
      exists.
      =================================================================== -->
-<!-- Calendar is OFF. Paste the booking URL between the quotes to turn it
-     back on; the page swaps to the booking copy on its own.
-     James's Calendly: https://calendly.com/james-rebuildbyhaskell/30min -->
+<!-- Calendar is ON. Empty the quotes to turn it off again; the page falls
+     back to a plain "we will be in touch" thank you on its own. -->
 <script>
-window.REBUILD_CALENDAR_URL = "";
+window.REBUILD_CALENDAR_URL = "https://calendly.com/james-rebuildbyhaskell/30min";
 if ((window.REBUILD_CALENDAR_URL || "").trim()) {
   document.documentElement.className += " has-cal";
 }
@@ -104,7 +103,7 @@ if ((window.REBUILD_CALENDAR_URL || "").trim()) {
           </ul>
         </div>
         <div class="bk-facts">
-          <div data-when="cal"><b>30 mins</b><span>On a call with James</span></div>
+          <div data-when="cal"><b>30 mins</b><span>On a call with the team</span></div>
           <div><b>12 weeks</b><span>Running to early April</span></div>
           <div><b>10 Jan</b><span>Start date</span></div>
         </div>
